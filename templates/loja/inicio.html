@@ -1,0 +1,7 @@
+{% extends "loja/base.html" %}{% block title %}Início | Pão & Afeto{% endblock %}
+{% block content %}<section class="hero"><div><p class="tag">DA NOSSA FORNADA PARA VOCÊ</p><h1>O cheirinho de pão quentinho está por aqui.</h1><p>Escolha seus favoritos e faça seu pedido sem enfrentar filas.</p><a class="botao claro" href="#produtos">Ver produtos</a></div><div class="hero-emoji">🥐</div></section>
+<section id="produtos"><div class="secao-titulo"><div><p class="tag">FEITOS TODOS OS DIAS</p><h2>Nosso balcão</h2></div><p>Produtos fresquinhos esperando por você.</p></div>
+<div class="grade">{% for produto in produtos %}<article class="produto">
+{% if produto.imagem_url %}<img src="{{ produto.imagem_url }}" alt="{{ produto.nome }}">{% else %}<div class="foto-vazia">🥖</div>{% endif %}
+<div class="produto-info"><h3>{{ produto.nome }}</h3><p>{{ produto.descricao|default:"Delicioso e preparado com carinho." }}</p><div class="linha"><strong>R$ {{ produto.preco|floatformat:2 }}</strong><form method="post" action="{% url 'adicionar_carrinho' produto.id %}">{% csrf_token %}<button class="botao">Adicionar +</button></form></div></div></article>
+{% empty %}<p>Ainda não há produtos cadastrados. Acesse o painel administrativo para adicionar os primeiros itens.</p>{% endfor %}</div></section>{% endblock %}

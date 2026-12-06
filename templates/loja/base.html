@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Pão & Afeto{% endblock %}</title><link rel="stylesheet" href="{% static 'loja/style.css' %}"></head>
+<body><header class="topo"><a class="marca" href="{% url 'inicio' %}">🥖 Pão & Afeto</a><nav>
+<a href="{% url 'inicio' %}">Início</a><a href="{% url 'carrinho' %}">Carrinho</a>
+{% if user.is_authenticated %}<a href="{% url 'meus_pedidos' %}">Meus pedidos</a><span>Olá, {{ user.username }}</span>
+<form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Sair</button></form>
+{% else %}<a href="{% url 'login' %}">Entrar</a><a href="{% url 'cadastro' %}">Cadastrar</a>{% endif %}
+</nav></header>
+{% if messages %}<section class="mensagens">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</section>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer>Feito com carinho • Pão & Afeto</footer></body></html>

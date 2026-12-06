@@ -1,0 +1,1 @@
+{% extends "loja/base.html" %}{% block content %}<section class="pagina estreita"><h1>Entrar</h1><form method="post" class="painel formulario">{% csrf_token %}{{ form.as_p }}<button class="botao">Entrar</button></form><p>Não tem conta? <a href="{% url 'cadastro' %}">Cadastre-se</a>.</p></section>{% endblock %}

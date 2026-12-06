@@ -1,0 +1,1 @@
+{% extends "loja/base.html" %}{% block content %}<section class="pagina estreita"><h1>Criar conta</h1><form method="post" class="painel formulario">{% csrf_token %}{{ form.as_p }}<button class="botao">Cadastrar</button></form></section>{% endblock %}
